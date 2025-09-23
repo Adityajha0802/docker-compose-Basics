@@ -13,10 +13,11 @@
 
 ## Docker installation
  - Install docker
+ - Create a network - `docker network create user-app-network`
  - Start postgres
-    - docker run -e  POSTGRES_PASSWORD=mypassword -d -p 5432:5432 postgres
+    - docker run --name postgres --network user-app-network -e  POSTGRES_PASSWORD=mypassword -d -p 5432:5432 postgres
  - Build the image - `docker build -t user-app .`
- - Start the image - `docker run -p 3000:3000 user-app`
+ - Start the image - `docker run -e DATABASE_URL=postgresql://postgres:mypassword@postgres:5432/postgres --network user-app-network -p 3000:3000 user-app`
 
 ## Docker Compose installation
  - Install docker, docker-compose
